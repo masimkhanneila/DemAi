@@ -1,5 +1,5 @@
-
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from routers.stations import router as stations_router
 from routers.routes import router as routes_router
@@ -23,3 +23,7 @@ app.include_router(auth_router)
 @app.get("/", tags=["Health"])
 def root():
     return {"message": "DemAI API is running"}
+
+app.mount("/css", StaticFiles(directory="frontend/src/css"), name="css")
+app.mount("/js", StaticFiles(directory="frontend/src/js"), name="js")
+app.mount("/app", StaticFiles(directory="frontend/src/html", html=True), name="frontend")
