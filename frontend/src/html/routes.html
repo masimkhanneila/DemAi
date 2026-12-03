@@ -1,277 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore and compare eco-friendly routes with DemAI.">
-    <title>DemAI | Routes</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <meta name="description" content="Compare faster and cleaner journeys in DemAI.">
+    <title>DemAI | Route Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js" defer></script>
+    <script type="module" src="/js/routes.js"></script>
 </head>
-<body>
-    <header class="site-header">
-        <div class="container navbar">
-            <a href="index.html" class="logo">Dem<span>AI</span></a>
-            <nav class="nav-links" aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="routes.html" class="active" aria-current="page">Routes</a>
-                <a href="stations.html">Stations</a>
-                <a href="saved_routes.html">Saved Routes</a>
-                <a href="admin.html">Admin</a>
-            </nav>
-            <div class="nav-actions">
-                <a href="login.html" class="btn btn-outline">Log In</a>
-                <a href="register.html" class="btn btn-primary">Sign Up</a>
-            </div>
-        </div>
+<body class="routes-app">
+    <header class="routes-topbar">
+        <a href="index.html" class="routes-brand"><span class="routes-brand-mark">✳</span><span>DEM<em>AI</em><small>ROUTE INTELLIGENCE</small></span></a>
+        <nav class="routes-nav" aria-label="Main navigation">
+            <a href="index.html">OVERVIEW</a>
+            <a class="is-active" href="routes.html" aria-current="page">ROUTES</a>
+            <a href="stations.html">STATIONS</a>
+            <a href="saved_routes.html">SAVED</a>
+            <a href="admin.html">ADMIN</a>
+        </nav>
+        <div class="routes-top-actions"><span class="routes-system-indicator"><span></span> ALMATY / ONLINE MAP</span><a class="routes-login-link" href="login.html">ACCOUNT ↗</a></div>
     </header>
-
     <main>
-        <section class="page-header">
-            <div class="container">
-                <span class="eyebrow">SMARTER TRAVEL STARTS HERE</span>
-                <h1>Find Your Perfect Route</h1>
-                <p>Compare travel time and estimated pollution exposure to make a smarter choice.</p>
+        <section class="routes-hero">
+            <div>
+                <p class="routes-overline">01 / CITY MOBILITY / ALMATY, KAZAKHSTAN</p>
+                <h1>YOUR CITY.<br><span>YOUR ROUTE.</span></h1>
+                <p class="routes-lead">Compare travel times and estimated pollution exposure. Choose the journey that fits your priorities.</p>
             </div>
+            <div class="routes-hero-meta"><strong>43.2389° N</strong><strong>76.8897° E</strong><span>SMARTER WAYS FORWARD ↓</span></div>
         </section>
-
-        <section class="page-content">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">ROUTE EXPLORER</span>
-                    <h2>Where are you heading?</h2>
-                    <p>Enter your starting point and destination to compare available routes.</p>
-                </div>
-
-                <div class="card">
-                    <form id="compare-form">
-                        <div class="features-grid">
-                            <div class="form-group">
-                                <label for="start-location">Starting Point</label>
-                                <input
-                                    type="text"
-                                    id="start-location"
-                                    name="start"
-                                    placeholder="e.g. Medeu"
-                                    required
-                                >
-                            </div>
-                            <div class="form-group">
-                                <label for="end-location">Destination</label>
-                                <input
-                                    type="text"
-                                    id="end-location"
-                                    name="end"
-                                    placeholder="e.g. City Center"
-                                    required
-                                >
-                            </div>
-                            <div class="form-group">
-                                <label for="route-priority">Route Preference</label>
-                                <select id="route-priority" name="preference">
-                                    <option value="both">Compare Both</option>
-                                    <option value="fastest">Fastest Route</option>
-                                    <option value="cleanest">Cleanest Route</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-primary btn-large" id="compare-button">
-                                Compare Routes
-                            </button>
-                            <button type="reset" class="btn btn-outline" id="reset-comparison">
-                                Clear
-                            </button>
-                        </div>
+        <section class="routes-summary" aria-label="Route overview">
+            <div><span>AVAILABLE ROUTES</span><strong id="summary-route-count">—</strong></div>
+            <div><span>AIR STATIONS</span><strong id="summary-station-count">—</strong></div>
+            <div><span>FASTEST JOURNEY</span><strong id="summary-fastest">—</strong></div>
+            <div><span>SYSTEM</span><strong id="summary-status" class="routes-status-value">LOADING</strong></div>
+        </section>
+        <section class="routes-workspace">
+            <div class="routes-control-panel">
+                <div class="routes-panel-heading"><span>02 / ROUTE COMPARISON</span><span class="routes-spark">✳</span></div>
+                <div class="routes-panel-body">
+                    <p class="routes-overline">CHOOSE YOUR DIRECTION</p>
+                    <h2>FIND A<br>BETTER<br><span>WAY.</span></h2>
+                    <p class="routes-subtle">Select an available start and destination from the database to compare real route records.</p>
+                    <form id="comparison-form" class="routes-form">
+                        <label for="compare-start">START LOCATION</label>
+                        <select id="compare-start" required><option value="">Loading locations...</option></select>
+                        <label for="compare-end">DESTINATION</label>
+                        <select id="compare-end" required><option value="">Choose a start first</option></select>
+                        <button type="submit" class="routes-primary-action" id="compare-submit">COMPARE ROUTES <span>↗</span></button>
                     </form>
-                    <div id="comparison-status" role="status" aria-live="polite"></div>
+                    <p class="routes-feedback" id="comparison-feedback" role="status" aria-live="polite"></p>
+                    <div class="routes-note"><span>◉</span> Cleanest means lowest <strong>estimated exposure score</strong>, calculated from station PM2.5 × duration; it is not a medical air-quality assessment.</div>
                 </div>
-
-                <section id="comparison-section" class="page-section hidden">
-                    <div class="section-heading">
-                        <span class="eyebrow">YOUR RESULTS</span>
-                        <h2>Choose Your Best Route</h2>
-                        <p>Compare speed and estimated pollution exposure.</p>
-                    </div>
-
-                    <div id="comparison-results" class="cards-grid">
-                        <article class="card" id="fastest-result">
-                            <span class="badge badge-moderate">FASTEST</span>
-                            <h3>Fastest Route</h3>
-                            <div id="fastest-details"></div>
-                            <button
-                                type="button"
-                                class="btn btn-primary"
-                                id="save-fastest"
-                            >
-                                Save This Route
-                            </button>
-                        </article>
-
-                        <article class="card" id="cleanest-result">
-                            <span class="badge badge-low">CLEANEST</span>
-                            <h3>Cleanest Route</h3>
-                            <div id="cleanest-details"></div>
-                            <button
-                                type="button"
-                                class="btn btn-primary"
-                                id="save-cleanest"
-                            >
-                                Save This Route
-                            </button>
-                        </article>
-
-                        <article class="card">
-                            <span class="badge badge-low">INSIGHTS</span>
-                            <h3>Route Comparison</h3>
-                            <div id="comparison-insights"></div>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="page-section" id="available-routes">
-                    <div class="section-heading">
-                        <span class="eyebrow">EXPLORE YOUR OPTIONS</span>
-                        <h2>Available Routes</h2>
-                        <p>Browse routes stored in our database.</p>
-                    </div>
-
-                    <div class="form-actions">
-                        <div class="form-group">
-                            <label for="route-search">Search Routes</label>
-                            <input
-                                type="search"
-                                id="route-search"
-                                placeholder="Search by location"
-                            >
-                        </div>
-                        <div class="form-group">
-                            <label for="route-sort">Sort By</label>
-                            <select id="route-sort">
-                                <option value="default">Default Order</option>
-                                <option value="duration">Shortest Duration</option>
-                                <option value="distance">Shortest Distance</option>
-                                <option value="exposure">Lowest Exposure</option>
-                            </select>
-                        </div>
-                        <button type="button" class="btn btn-outline" id="refresh-routes">
-                            Refresh Routes
-                        </button>
-                    </div>
-
-                    <div id="routes-status" class="status-message" role="status" aria-live="polite">
-                        Loading available routes...
-                    </div>
-
-                    <div id="routes-list" class="cards-grid" aria-live="polite"></div>
-
-                    <div id="routes-empty" class="empty-state hidden">
-                        <h3>No Routes Found</h3>
-                        <p>No routes match your search. Try another location.</p>
-                    </div>
-                </section>
-
-                <section class="page-section hidden" id="admin-routes-section">
-                    <div class="section-heading">
-                        <span class="eyebrow">ADMINISTRATOR ACCESS</span>
-                        <h2>Manage Routes</h2>
-                        <p>Create, update, or delete routes from the system.</p>
-                    </div>
-
-                    <div class="card">
-                        <h3 id="route-form-title">Create New Route</h3>
-
-                        <form id="route-form">
-                            <input type="hidden" id="edit-route-id">
-
-                            <div class="features-grid">
-                                <div class="form-group">
-                                    <label for="new-route-start">Start Location</label>
-                                    <input
-                                        type="text"
-                                        id="new-route-start"
-                                        placeholder="Starting location"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="new-route-end">End Location</label>
-                                    <input
-                                        type="text"
-                                        id="new-route-end"
-                                        placeholder="Destination"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="new-route-distance">Distance (km)</label>
-                                    <input
-                                        type="number"
-                                        id="new-route-distance"
-                                        min="0.01"
-                                        step="any"
-                                        placeholder="e.g. 5.2"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="new-route-duration">Duration (minutes)</label>
-                                    <input
-                                        type="number"
-                                        id="new-route-duration"
-                                        min="1"
-                                        step="1"
-                                        placeholder="e.g. 20"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="new-route-station">Monitoring Station</label>
-                                    <select id="new-route-station" required>
-                                        <option value="">Select a station</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="form-actions">
-                                <button type="submit" class="btn btn-primary" id="submit-route">
-                                    Create Route
-                                </button>
-                                <button type="button" class="btn btn-outline hidden" id="cancel-edit">
-                                    Cancel Edit
-                                </button>
-                            </div>
-                        </form>
-
-                        <div id="admin-route-status" role="status" aria-live="polite"></div>
-                    </div>
-                </section>
-
-                <section class="cta-section">
-                    <div class="cta-content">
-                        <h2>Travel Smarter. Breathe Better.</h2>
-                        <p>Explore routes, check air quality, and save your favorite journeys.</p>
-                        <a href="stations.html" class="btn btn-primary btn-large">
-                            Explore Air Quality
-                        </a>
-                    </div>
-                </section>
+            </div>
+            <div class="routes-city-panel">
+                <div id="routes-map" aria-label="Interactive 3D map of Almaty showing monitoring stations"></div>
+                <div class="routes-map-top"><span><i></i> ALMATY / 3D CITY CONTEXT</span><span id="routes-map-status">LOADING MAP</span></div>
+                <div class="routes-map-tools"><button id="routes-zoom-in" type="button" aria-label="Zoom in">+</button><button id="routes-zoom-out" type="button" aria-label="Zoom out">−</button><button id="routes-camera-reset" type="button" aria-label="Reset map view">⌖</button></div>
+                <div class="routes-map-bottom"><span>● ACTUAL STATION LOCATIONS WHEN COORDINATES EXIST</span><span>ROUTE GEOMETRY NOT AVAILABLE</span></div>
+                <div id="routes-map-message" class="routes-map-message">CONNECTING TO CITY MAP...</div>
             </div>
         </section>
+        <section id="comparison-results-section" class="routes-section" hidden>
+            <div class="routes-section-heading"><div><p class="routes-overline">03 / COMPARISON RESULTS</p><h2>THE RIGHT ROUTE <span>FOR YOU.</span></h2></div><p id="comparison-subtitle">Fastest versus cleanest.</p></div>
+            <div id="comparison-results" class="routes-comparison-grid"></div>
+        </section>
+        <section class="routes-section" id="route-directory">
+            <div class="routes-section-heading"><div><p class="routes-overline">04 / EXPLORE THE DATABASE</p><h2>ALL AVAILABLE <span>ROUTES.</span></h2></div><button type="button" class="routes-secondary-action" id="refresh-routes">REFRESH ↻</button></div>
+            <div class="routes-directory-filters"><label for="route-search">SEARCH <input id="route-search" type="search" placeholder="Location or station..."></label><label for="route-sort">SORT <select id="route-sort"><option value="id">ROUTE ID</option><option value="duration">FASTEST FIRST</option><option value="distance">SHORTEST DISTANCE</option><option value="exposure">LOWEST EXPOSURE</option></select></label></div>
+            <p class="routes-feedback" id="directory-feedback" role="status" aria-live="polite">Loading available routes...</p>
+            <div class="routes-directory" id="route-cards"></div>
+            <div id="no-routes" class="routes-empty" hidden>No routes match your search.</div>
+        </section>
+        <section class="routes-section routes-admin-section" id="route-admin" hidden>
+            <div class="routes-section-heading"><div><p class="routes-overline">05 / RESTRICTED ACCESS</p><h2>ADMIN <span>CONTROL.</span></h2></div><span class="routes-admin-badge">VERIFIED ADMIN</span></div>
+            <form id="route-admin-form" class="routes-admin-form">
+                <input type="hidden" id="edit-route-id">
+                <div class="routes-admin-form-header"><h3 id="admin-form-title">CREATE A ROUTE</h3><button type="button" class="routes-secondary-action" id="cancel-route-edit" hidden>CANCEL EDIT</button></div>
+                <div class="routes-admin-fields"><label>START <input id="admin-start" required maxlength="100" placeholder="Start location"></label><label>END <input id="admin-end" required maxlength="100" placeholder="Destination"></label><label>DISTANCE (KM) <input id="admin-distance" required type="number" min="0.01" step="any" placeholder="5.5"></label><label>DURATION (MIN) <input id="admin-duration" required type="number" min="1" step="1" placeholder="18"></label><label>MONITORING STATION <select id="admin-station" required><option value="">Choose station</option></select></label></div>
+                <button class="routes-primary-action" id="admin-save-button" type="submit">CREATE ROUTE <span>↗</span></button>
+            </form>
+            <p class="routes-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+        </section>
+        <section class="routes-ending"><p class="routes-overline">DEMAI / FUTURE OF URBAN MOBILITY</p><h2>MOVE SMARTER.<br><span>BREATHE BETTER.</span></h2><a href="stations.html">EXPLORE AIR QUALITY ↗</a></section>
     </main>
-
-    <footer class="site-footer">
-        <div class="container footer-content">
-            <a href="index.html" class="logo">Dem<span>AI</span></a>
-            <p>Eco-Friendly Route Recommendation System</p>
-            <p class="copyright">&copy; 2026 DemAI. University Project.</p>
-        </div>
-    </footer>
-
-    <script type="module" src="../js/routes.js"></script>
+    <footer class="routes-footer"><span>© 2026 DEMAI / UNIVERSITY PROJECT</span><span>ALMATY / KAZAKHSTAN</span><a href="index.html">BACK TO OVERVIEW ↑</a></footer>
+    <dialog id="save-dialog" class="routes-save-dialog" aria-labelledby="save-dialog-title">
+        <form id="save-route-form">
+            <p class="routes-overline">SAVE YOUR JOURNEY</p>
+            <h2 id="save-dialog-title">KEEP THIS ROUTE.</h2>
+            <p id="save-dialog-description" class="routes-subtle"></p>
+            <label for="save-label">LABEL</label>
+            <input id="save-label" name="label" maxlength="100" required placeholder="My route to campus">
+            <label for="save-preference">PREFERENCE</label>
+            <select id="save-preference"><option value="fastest">FASTEST</option><option value="cleanest">CLEANEST</option></select>
+            <p id="save-feedback" class="routes-feedback" role="status" aria-live="polite"></p>
+            <div class="routes-dialog-actions"><button type="button" class="routes-secondary-action" id="close-save-dialog">CANCEL</button><button type="submit" class="routes-primary-action">SAVE ROUTE ↗</button></div>
+        </form>
+    </dialog>
 </body>
 </html>

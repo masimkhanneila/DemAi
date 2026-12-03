@@ -26,10 +26,7 @@ def list_routes(db: Session = Depends(get_db)):
     status_code=status.HTTP_201_CREATED,
     dependencies=[Depends(require_admin)],
 )
-def create_route(
-    payload: RouteCreate,
-    db: Session = Depends(get_db),
-):
+def create_route(payload: RouteCreate, db: Session = Depends(get_db)):
     return route_service.create_route(payload, db)
 
 
@@ -42,22 +39,18 @@ def compare_routes(
     return route_service.compare_routes(start, end, db)
 
 
+@router.get("/admin/status", dependencies=[Depends(require_admin)])
+def admin_status():
+    return {"admin": True}
+
+
 @router.get("/{route_id}", response_model=RouteResponse)
-def get_route(
-    route_id: int,
-    db: Session = Depends(get_db),
-):
+def get_route(route_id: int, db: Session = Depends(get_db)):
     return route_service.get_route(route_id, db)
 
 
-@router.get(
-    "/{route_id}/exposure",
-    response_model=RouteWithExposure,
-)
-def get_route_exposure(
-    route_id: int,
-    db: Session = Depends(get_db),
-):
+@router.get("/{route_id}/exposure", response_model=RouteWithExposure)
+def get_route_exposure(route_id: int, db: Session = Depends(get_db)):
     return route_service.get_route_exposure(route_id, db)
 
 
@@ -66,11 +59,7 @@ def get_route_exposure(
     response_model=RouteResponse,
     dependencies=[Depends(require_admin)],
 )
-def update_route(
-    route_id: int,
-    payload: RouteUpdate,
-    db: Session = Depends(get_db),
-):
+def update_route(route_id: int, payload: RouteUpdate, db: Session = Depends(get_db)):
     return route_service.update_route(route_id, payload, db)
 
 
@@ -79,9 +68,6 @@ def update_route(
     status_code=status.HTTP_204_NO_CONTENT,
     dependencies=[Depends(require_admin)],
 )
-def delete_route(
-    route_id: int,
-    db: Session = Depends(get_db),
-):
+def delete_route(route_id: int, db: Session = Depends(get_db)):
     route_service.delete_route(route_id, db)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
