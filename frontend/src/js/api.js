@@ -1,5 +1,13 @@
-
 const TOKEN_KEY = "demai_access_token";
+
+export class ApiError extends Error {
+    constructor(message, status = 0, data = null) {
+        super(message);
+        this.name = "ApiError";
+        this.status = status;
+        this.data = data;
+    }
+}
 
 export function saveToken(token) {
     sessionStorage.setItem(TOKEN_KEY, token);
@@ -28,7 +36,7 @@ export async function apiRequest(path, options = {}) {
     }
 
     if (options.authRequired && !token) {
-        throw new Error("Please log in to continue.");
+        throw new ApiError("Please log in to continue.", 401);
     }
 
     let response;
@@ -37,12 +45,16 @@ export async function apiRequest(path, options = {}) {
         response = await fetch(path, {
             method: method,
             headers: headers,
+            ...(options.signal ? { signal: options.signal } : {}),
             ...(body !== undefined && body !== null
                 ? { body: JSON.stringify(body) }
                 : {})
         });
     } catch (error) {
-        throw new Error("Cannot connect to the server. Please try again.");
+        if (error.name === "AbortError") {
+            throw error;
+        }
+        throw new ApiError("Cannot connect to the server. Please try again.");
     }
 
     if (response.status === 204) {
@@ -61,6 +73,14 @@ export async function apiRequest(path, options = {}) {
     }
 
     if (!response.ok) {
+        // An old request must not clear a newer login's token.
+        if (response.status === 401 && options.authRequired && getToken() === token) {
+            removeToken();
+            if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("demai:unauthorized"));
+            }
+        }
+
         let message = data?.detail || `Request failed: ${response.status}`;
 
         if (Array.isArray(message)) {
@@ -71,7 +91,7 @@ export async function apiRequest(path, options = {}) {
             message = `Request failed: ${response.status}`;
         }
 
-        throw new Error(message);
+        throw new ApiError(message, response.status, data);
     }
 
     return data;

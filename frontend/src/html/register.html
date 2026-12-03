@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a DemAI account to keep your favourite routes in one place.">
+    <meta name="color-scheme" content="dark">
+    <title>Create account | DemAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/routes.css" rel="stylesheet">
+    <link href="/css/account.css" rel="stylesheet">
+    <script type="module" src="/js/auth.js"></script>
+</head>
+<body class="routes-app account-app" data-page="register">
+    <a class="account-skip" href="#account-form-title">Skip to account form</a>
+    <header class="routes-topbar">
+        <a href="index.html" class="routes-brand" aria-label="DemAI overview">
+            <span class="routes-brand-mark" aria-hidden="true">✳</span>
+            <span>DEM<em>AI</em><small>YOUR CITY. YOUR JOURNEY.</small></span>
+        </a>
+        <nav class="routes-nav" aria-label="Main navigation">
+            <a href="index.html">OVERVIEW</a>
+            <a href="routes.html">ROUTES</a>
+            <a href="stations.html">STATIONS</a>
+            <a href="saved-routes.html">SAVED</a>
+        </nav>
+        <div class="routes-top-actions">
+            <span class="account-top-status">YOUR ACCOUNT</span>
+            <a class="routes-login-link" href="login.html" data-auth-switch>SIGN IN ↗</a>
+        </div>
+    </header>
+
+    <main class="account-shell">
+        <section class="account-intro" aria-labelledby="account-title">
+            <p class="account-kicker">DEMAI / MAKE EVERY JOURNEY YOURS</p>
+            <h1 id="account-title">Your city.<br><span>Your way.</span></h1>
+            <p>Save the routes that fit your day. Keep your favourites close, from your first journey to your everyday commute.</p>
+            <div class="account-art" aria-hidden="true">
+                <svg viewBox="0 0 500 150" preserveAspectRatio="xMidYMid meet" fill="none">
+                    <path d="M30 115H140Q165 115 165 90V65Q165 40 190 40H315Q340 40 340 65V90Q340 115 365 115H470" stroke="#94dff4" stroke-width="3"/>
+                    <path d="M30 115H80Q105 115 105 90V80Q105 55 130 55H240Q265 55 265 80V90Q265 115 290 115H470" stroke="#75ffae" stroke-width="3"/>
+                    <circle cx="30" cy="115" r="7" fill="#061014" stroke="#94dff4" stroke-width="3"/>
+                    <circle cx="470" cy="115" r="7" fill="#75ffae"/>
+                    <circle cx="315" cy="40" r="4" fill="#94dff4"/>
+                    <circle cx="240" cy="55" r="4" fill="#75ffae"/>
+                </svg>
+                <span class="account-art-label">A NEW START</span>
+                <span class="account-art-label">YOUR NEXT JOURNEY ↗</span>
+            </div>
+            <ul class="account-benefits">
+                <li><span>01 / SAVE</span><strong>Your favourite routes.</strong>One place for the journeys you keep.</li>
+                <li><span>02 / CHOOSE</span><strong>Your preferences.</strong>Keep what matters to you.</li>
+                <li><span>03 / GO</span><strong>Your plans.</strong>Edit your routes as your day changes.</li>
+            </ul>
+        </section>
+
+        <section class="account-panel" aria-labelledby="account-form-title">
+            <div class="account-panel-top"><span>01 / A NEW BEGINNING</span><span aria-hidden="true">✳</span></div>
+            <h2 id="account-form-title" tabindex="-1">Create account</h2>
+            <p class="account-description">A few details, and your favourite journeys have a home.</p>
+            <form id="register-form" class="account-form" action="/auth/register" method="post">
+                <div class="account-field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com">
+                </div>
+                <div class="account-field">
+                    <label for="password">Password</label>
+                    <div class="account-password">
+                        <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="password-hint" placeholder="Create a password">
+                        <button type="button" data-toggle-password="password" aria-controls="password" aria-label="Show password" aria-pressed="false">SHOW</button>
+                    </div>
+                    <p id="password-hint" class="account-hint">Use at least 8 characters.</p>
+                </div>
+                <div class="account-field">
+                    <label for="password-confirm">Confirm password</label>
+                    <div class="account-password">
+                        <input id="password-confirm" name="password-confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter your password again">
+                        <button type="button" data-toggle-password="password-confirm" aria-controls="password-confirm" aria-label="Show password" aria-pressed="false">SHOW</button>
+                    </div>
+                </div>
+                <p id="auth-feedback" class="account-feedback" role="status" aria-live="polite" tabindex="-1" hidden></p>
+                <button id="auth-submit" class="account-primary" type="submit"><span data-submit-label>Create account</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <noscript><p class="account-feedback">Enable JavaScript to create your account.</p></noscript>
+            <p class="account-switch">Already have an account? <a href="login.html" data-auth-switch>Sign in ↗</a></p>
+        </section>
+    </main>
+
+    <footer class="account-footer"><span>© 2026 DEMAI / ALMATY, KAZAKHSTAN</span><a href="routes.html">EXPLORE ROUTES ↗</a></footer>
+</body>
+</html>
