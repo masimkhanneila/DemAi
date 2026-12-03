@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from routers.stations import router as stations_router
@@ -20,8 +21,13 @@ app.include_router(routes_router)
 app.include_router(saved_routes_router)
 app.include_router(auth_router)
 
-@app.get("/", tags=["Health"])
+@app.get("/", include_in_schema=False)
 def root():
+    return RedirectResponse(url="/app/index.html", status_code=307)
+
+
+@app.get("/health", tags=["Health"])
+def health():
     return {"message": "DemAI API is running"}
 
 app.mount("/css", StaticFiles(directory="frontend/src/css"), name="css")
