@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DemAI administrator panel for monitoring stations.">
+    <title>DemAI | Admin — Stations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/routes.css" rel="stylesheet">
+    <link href="/css/stations.css" rel="stylesheet">
+    <script type="module" src="/js/admin.js"></script>
+</head>
+<body class="routes-app">
+    <header class="routes-topbar">
+        <a href="index.html" class="routes-brand"><span class="routes-brand-mark">✳</span><span>DEM<em>AI</em><small>ROUTE INTELLIGENCE</small></span></a>
+        <nav class="routes-nav" aria-label="Main navigation">
+            <a href="index.html">OVERVIEW</a>
+            <a href="routes.html">ROUTES</a>
+            <a href="stations.html">STATIONS</a>
+            <a href="saved_routes.html">SAVED</a>
+            <a class="is-active" href="admin.html" aria-current="page">ADMIN</a>
+        </nav>
+        <div class="routes-top-actions"><span class="routes-system-indicator"><span></span> RESTRICTED AREA</span><a class="routes-login-link" href="login.html">ACCOUNT ↗</a></div>
+    </header>
+
+    <main>
+        <section class="routes-hero">
+            <div>
+                <p class="routes-overline">01 / ADMINISTRATION / STATIONS</p>
+                <h1>CONTROL<br><span>THE SENSORS.</span></h1>
+                <p class="routes-lead">Create, edit and delete monitoring stations and refresh their PM2.5 from the Open-Meteo Air Quality API.</p>
+            </div>
+            <div class="routes-hero-meta"><strong>ADMIN</strong><strong>ONLY</strong><span>JWT ROLE CHECK ↓</span></div>
+        </section>
+
+        <!-- Shown while checking the token, and to visitors who are not admins -->
+        <section class="routes-section" id="admin-locked">
+            <div class="admin-locked">
+                <p class="routes-overline" id="locked-overline">CHECKING ACCESS...</p>
+                <h2 id="locked-title">ONE MOMENT.</h2>
+                <p class="routes-subtle" id="locked-text">Verifying your administrator token.</p>
+                <a href="login.html" id="locked-login" hidden>LOG IN ↗</a>
+            </div>
+        </section>
+
+        <div id="admin-panel" hidden>
+            <section class="routes-section">
+                <div class="routes-section-heading">
+                    <div><p class="routes-overline">02 / STATION FORM</p><h2>CREATE OR <span>EDIT.</span></h2></div>
+                    <span class="routes-admin-badge">VERIFIED ADMIN</span>
+                </div>
+
+                <form id="station-form" class="routes-admin-form" novalidate>
+                    <input type="hidden" id="edit-station-id">
+                    <div class="routes-admin-form-header">
+                        <h3 id="station-form-title">CREATE A STATION</h3>
+                        <button type="button" class="routes-secondary-action" id="cancel-edit" hidden>CANCEL EDIT</button>
+                    </div>
+                    <div class="routes-admin-fields">
+                        <label>NAME <input id="station-name" required maxlength="100" placeholder="Medeu"></label>
+                        <label>LOCATION <input id="station-location" required maxlength="100" placeholder="Almaty, Medeu district"></label>
+                        <label>PM2.5 (µg/m³) <input id="station-pm25" required type="number" min="0" step="any" placeholder="25"></label>
+                        <label>LATITUDE <input id="station-latitude" type="number" min="-90" max="90" step="any" placeholder="43.2389 (optional)"></label>
+                        <label>LONGITUDE <input id="station-longitude" type="number" min="-180" max="180" step="any" placeholder="76.8897 (optional)"></label>
+                    </div>
+                    <p class="routes-subtle">Latitude and longitude are optional, but both are required to refresh PM2.5 from Open-Meteo.</p>
+                    <button class="routes-primary-action" id="station-submit" type="submit">CREATE STATION <span>↗</span></button>
+                </form>
+                <p class="routes-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="routes-section">
+                <div class="routes-section-heading">
+                    <div><p class="routes-overline">03 / ALL STATIONS</p><h2>MANAGE <span>STATIONS.</span></h2></div>
+                    <button type="button" class="routes-secondary-action" id="reload-stations">RELOAD ↻</button>
+                </div>
+
+                <div id="admin-alert" class="station-alert" role="alert" hidden></div>
+                <p class="routes-feedback" id="table-feedback" role="status" aria-live="polite"></p>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>NAME</th><th>LOCATION</th><th>PM2.5</th><th>AIR QUALITY</th><th>COORDINATES</th><th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stations-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="routes-footer"><span>© 2026 DEMAI / UNIVERSITY PROJECT</span><span>ADMIN PANEL</span><a href="stations.html">VIEW PUBLIC STATIONS ↗</a></footer>
+</body>
+</html>

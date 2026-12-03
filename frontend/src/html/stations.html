@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PM2.5 readings and air-quality categories for DemAI monitoring stations.">
+    <title>DemAI | Air Quality Stations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/routes.css" rel="stylesheet">
+    <link href="/css/stations.css" rel="stylesheet">
+    <script type="module" src="/js/stations.js"></script>
+</head>
+<body class="routes-app">
+    <header class="routes-topbar">
+        <a href="index.html" class="routes-brand"><span class="routes-brand-mark">✳</span><span>DEM<em>AI</em><small>ROUTE INTELLIGENCE</small></span></a>
+        <nav class="routes-nav" aria-label="Main navigation">
+            <a href="index.html">OVERVIEW</a>
+            <a href="routes.html">ROUTES</a>
+            <a class="is-active" href="stations.html" aria-current="page">STATIONS</a>
+            <a href="saved_routes.html">SAVED</a>
+            <a href="admin.html">ADMIN</a>
+        </nav>
+        <div class="routes-top-actions"><span class="routes-system-indicator"><span></span> ALMATY / AIR MONITOR</span><a class="routes-login-link" href="login.html">ACCOUNT ↗</a></div>
+    </header>
+
+    <main>
+        <section class="routes-hero">
+            <div>
+                <p class="routes-overline">01 / AIR QUALITY / MONITORING STATIONS</p>
+                <h1>SEE WHAT<br><span>YOU BREATHE.</span></h1>
+                <p class="routes-lead">Current PM2.5 levels at every DemAI monitoring station, grouped into Low, Moderate and High air-quality categories.</p>
+            </div>
+            <div class="routes-hero-meta"><strong>PM2.5</strong><strong>µg/m³</strong><span>FINE PARTICULATE MATTER ↓</span></div>
+        </section>
+
+        <section class="routes-summary" aria-label="Station overview">
+            <div><span>STATIONS</span><strong id="summary-total">—</strong></div>
+            <div><span>LOW</span><strong id="summary-low" class="aq-low">—</strong></div>
+            <div><span>MODERATE</span><strong id="summary-moderate" class="aq-moderate">—</strong></div>
+            <div><span>HIGH</span><strong id="summary-high" class="aq-high">—</strong></div>
+        </section>
+
+        <section class="routes-section">
+            <div class="routes-section-heading">
+                <div><p class="routes-overline">02 / CATEGORIES</p><h2>HOW WE <span>CLASSIFY.</span></h2></div>
+                <p>The category is calculated by the backend from the station's PM2.5 value.</p>
+            </div>
+            <div class="aq-legend">
+                <div><span class="aq-badge aq-low">LOW</span><strong>PM2.5 &lt; 15</strong></div>
+                <div><span class="aq-badge aq-moderate">MODERATE</span><strong>15 ≤ PM2.5 &lt; 35</strong></div>
+                <div><span class="aq-badge aq-high">HIGH</span><strong>PM2.5 ≥ 35</strong></div>
+            </div>
+        </section>
+
+        <section class="routes-section" id="station-directory">
+            <div class="routes-section-heading">
+                <div><p class="routes-overline">03 / ALL STATIONS</p><h2>LIVE FROM <span>THE DATABASE.</span></h2></div>
+                <button type="button" class="routes-secondary-action" id="reload-stations">RELOAD ↻</button>
+            </div>
+
+            <div id="stations-alert" class="station-alert" role="alert" hidden></div>
+
+            <div class="routes-directory-filters">
+                <label for="station-search">SEARCH <input id="station-search" type="search" placeholder="Name or location..."></label>
+                <label for="station-filter">CATEGORY
+                    <select id="station-filter">
+                        <option value="all">ALL</option>
+                        <option value="low">LOW</option>
+                        <option value="moderate">MODERATE</option>
+                        <option value="high">HIGH</option>
+                    </select>
+                </label>
+                <label for="station-sort">SORT
+                    <select id="station-sort">
+                        <option value="id">STATION ID</option>
+                        <option value="pm-asc">CLEANEST FIRST</option>
+                        <option value="pm-desc">MOST POLLUTED FIRST</option>
+                        <option value="name">NAME A–Z</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="routes-feedback" id="stations-feedback" role="status" aria-live="polite">Loading stations...</p>
+            <div class="routes-directory" id="station-cards"></div>
+            <div id="no-stations" class="routes-empty" hidden>No stations match your filters.</div>
+        </section>
+
+        <section class="routes-ending">
+            <p class="routes-overline">DEMAI / AIR DATA</p>
+            <h2>CLEANER AIR.<br><span>CLEANER ROUTES.</span></h2>
+            <a href="routes.html">COMPARE ROUTES ↗</a>
+        </section>
+    </main>
+
+    <footer class="routes-footer"><span>© 2026 DEMAI / UNIVERSITY PROJECT</span><span>PM2.5 FROM OPEN-METEO (MODELLED)</span><a href="index.html">BACK TO OVERVIEW ↑</a></footer>
+</body>
+</html>

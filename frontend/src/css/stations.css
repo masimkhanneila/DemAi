@@ -1,0 +1,197 @@
+/* Stations & Admin pages (Assignment 8, Adilet).
+   Builds on routes.css: only the pieces that page does not already have. */
+
+.aq-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border: 1px solid currentColor;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.aq-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.aq-low { color: #75ffae; }
+.aq-moderate { color: #ffd76b; }
+.aq-high { color: #ff8a8a; }
+
+.station-record.aq-border-low { border-left: 4px solid #75ffae; }
+.station-record.aq-border-moderate { border-left: 4px solid #ffd76b; }
+.station-record.aq-border-high { border-left: 4px solid #ff8a8a; }
+
+.station-pm {
+    font: 800 64px/1 "Barlow Condensed", Impact, sans-serif;
+    color: #f0fff4;
+    margin: 4px 0 6px;
+}
+
+.station-pm small {
+    font: 700 13px "Space Grotesk", sans-serif;
+    color: #8fbc9c;
+    margin-left: 6px;
+}
+
+.station-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 11px;
+    color: #94b5a6;
+    letter-spacing: .5px;
+    margin-top: 16px;
+}
+
+.aq-legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.aq-legend div {
+    border: 1px solid #2a493c;
+    background: #0c1e22;
+    padding: 16px 18px;
+}
+
+.aq-legend strong {
+    display: block;
+    font: 800 24px "Barlow Condensed", Impact, sans-serif;
+    margin-top: 8px;
+    color: #dffde9;
+}
+
+/* Big error banner, e.g. when Open-Meteo or the backend is unreachable. */
+.station-alert {
+    border: 1px solid #ff8a8a;
+    background: #2a1519;
+    color: #ffc4c4;
+    padding: 16px 20px;
+    margin: 0 0 22px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.station-alert strong {
+    display: block;
+    color: #ff9c9c;
+    letter-spacing: 1px;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+/* Admin table */
+.admin-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #2a493c;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #0c1e22;
+    font-size: 13px;
+}
+
+.admin-table th,
+.admin-table td {
+    color: #dffde9;
+    opacity: 1;
+    text-align: left;
+    padding: 13px 14px;
+    border-bottom: 1px solid #22403a;
+    vertical-align: middle;
+}
+
+.admin-table th {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #88a794;
+    background: #09171b;
+}
+
+/* style.css makes hovered rows almost white; keep them dark here */
+.admin-table tbody tr:hover {
+    background: #12292b;
+}
+
+.admin-table td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-row-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.admin-row-actions button {
+    border: 1px solid #315446;
+    background: transparent;
+    color: #b5dac2;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.admin-row-actions button:hover:not(:disabled) {
+    border-color: #75ffae;
+    color: #75ffae;
+}
+
+.admin-row-actions .routes-danger:hover:not(:disabled) {
+    border-color: #ff8a8a;
+    color: #ff8a8a;
+}
+
+.admin-row-actions button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.admin-row-status {
+    display: block;
+    font-size: 11px;
+    margin-top: 6px;
+    color: #9bb8a8;
+}
+
+.admin-row-status[data-type="error"] { color: #ff9393; }
+.admin-row-status[data-type="ok"] { color: #75ffae; }
+
+.admin-locked {
+    border: 1px dashed #315446;
+    background: #0c1e22;
+    padding: 46px 30px;
+    text-align: center;
+}
+
+.admin-locked h2 {
+    font: 800 42px "Barlow Condensed", Impact, sans-serif;
+    margin: 0 0 10px;
+}
+
+.admin-locked a {
+    display: inline-block;
+    margin-top: 18px;
+    color: #75ffae;
+    border: 1px solid #75ffae;
+    padding: 12px 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    .aq-legend { grid-template-columns: 1fr; }
+}
