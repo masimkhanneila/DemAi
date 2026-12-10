@@ -13,8 +13,10 @@
     <link href="/css/routes.css" rel="stylesheet">
     <link href="/css/account.css" rel="stylesheet">
     <script type="module" src="/js/auth.js"></script>
+<link href="/css/workspace-theme.css?v=defense-v4" rel="stylesheet">
+<script type="module" src="/js/workspace-shell.js?v=defense-v4"></script>
 </head>
-<body class="routes-app account-app" data-page="register">
+<body class="routes-app account-app workspace-theme" data-page="register">
     <a class="account-skip" href="#account-form-title">Skip to account form</a>
     <header class="routes-topbar">
         <a href="index.html" class="routes-brand" aria-label="DemAI overview">
@@ -32,6 +34,27 @@
             <a class="routes-login-link" href="login.html" data-auth-switch>SIGN IN ↗</a>
         </div>
     </header>
+<!-- DemAI workspace theme v4; remove via backup if needed -->
+<svg class="ws-icon-sprite" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="ws-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H4z"/><path d="M9 21v-7h6v7"/></symbol>
+<symbol id="ws-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><path d="M8 19h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h7"/><path d="m13 1 3 2-3 2"/></symbol>
+<symbol id="ws-wind" viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h18a3 3 0 1 1-3 3M4 16h8a3 3 0 1 1-3 3"/></symbol>
+<symbol id="ws-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+<symbol id="ws-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+<aside class="ws-side" aria-label="Primary navigation">
+  <a class="ws-identity" href="index.html"><span class="ws-logo"><svg aria-hidden="true"><use href="#ws-route"></use></svg></span><span><strong>DEM<span>AI</span></strong><small>CITY INTELLIGENCE</small></span></a>
+  <div class="ws-nav-label">WORKSPACE</div>
+  <nav class="ws-nav"><a href="index.html"><svg aria-hidden="true"><use href="#ws-home"></use></svg> Overview</a>
+<a href="routes.html"><svg aria-hidden="true"><use href="#ws-route"></use></svg> Routes</a>
+<a href="stations.html"><svg aria-hidden="true"><use href="#ws-wind"></use></svg> Air quality</a>
+<a href="saved-routes.html"><svg aria-hidden="true"><use href="#ws-bookmark"></use></svg> Saved routes</a>
+<a href="admin.html"><svg aria-hidden="true"><use href="#ws-shield"></use></svg> Admin</a></nav>
+  <div class="ws-side-bottom"><span></span>ALMATY, KAZAKHSTAN<br>DEMO AIR-QUALITY DATA AVAILABLE</div>
+</aside>
+<div class="ws-top"><div class="ws-crumb"><b>DEMAI</b> / ACCOUNT</div><div class="ws-top-actions"><a data-ws-account href="login.html">Sign in</a><button type="button" class="ws-logout" data-ws-sign-out hidden>Sign out</button></div></div>
+
+<!-- /DemAI workspace theme v4 -->
 
     <main class="account-shell">
         <section class="account-intro" aria-labelledby="account-title">

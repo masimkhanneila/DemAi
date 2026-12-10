@@ -1,4 +1,7 @@
 import { apiRequest, getToken } from "./api.js";
+import { registerWorkspaceMap, showWorkspaceRoutes, clearWorkspaceRoutes } from "./workspace-dual-preview.js?v=3";
+import { registerPointPickerMap, initPointPicker } from "./map-point-picker.js?v=5";
+import { registerRoadPreviewMap, clearRoadPreview, showRoadPreview } from "./route-preview.js?v=20261206-2";
 
 const $ = id => document.getElementById(id);
 const state = { routes: [], stations: [], exposures: new Map(), isAdmin: false, selectedSaveId: null, map: null, markers: [], mapReady: false };
@@ -122,12 +125,22 @@ async function compareRoutes() {
     const button = $("compare-submit");
     button.disabled = true;
     message("comparison-feedback", "Comparing actual routes from PostgreSQL...", "info");
+    clearRoadPreview();
+    if (document.body.classList.contains("workspace-v2")) clearWorkspaceRoutes();
     try {
         const result = await apiRequest(`/routes/compare?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`);
         $("comparison-results").innerHTML = resultCard(result.fastest, "fastest") + resultCard(result.cleanest, "cleanest");
         $("comparison-subtitle").textContent = `${result.total_routes} route${result.total_routes === 1 ? "" : "s"} between ${result.start} and ${result.end}. ${result.fastest.id === result.cleanest.id ? "The same route is both fastest and cleanest." : "Both options are calculated by the backend."}`;
         $("comparison-results-section").hidden = false;
         message("comparison-feedback", "Comparison complete. Results use real backend data.", "ok");
+        // Display one illustrative road preview; do not equate its geometry with either database route.
+        if (document.body.classList.contains("workspace-v2")) {
+            void showWorkspaceRoutes(start, end, state.stations)
+                .catch(error => console.warn("Dual route previews unavailable:", error));
+        } else {
+            void showRoadPreview(start, end, state.stations)
+                .catch(error => console.warn("Road preview unavailable:", error));
+        }
         $("comparison-results-section").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
         $("comparison-results-section").hidden = true;
@@ -336,6 +349,9 @@ function initializeMap() {
                 console.warn("3D building overlay unavailable:", error);
             }
             state.mapReady = true;
+            registerRoadPreviewMap(state.map);
+            if (document.body.classList.contains("workspace-v2")) registerWorkspaceMap(state.map);
+            if (document.body.classList.contains("workspace-v2")) registerPointPickerMap(state.map);
             $("routes-map-message").hidden = true;
             $("routes-map-status").textContent = "CITY MAP READY";
             updateMapMarkers();
@@ -395,6 +411,19 @@ function wireEvents() {
 }
 
 wireEvents();
+if (document.body.classList.contains("workspace-v2")) {
+    initPointPicker({
+        onActivate: () => clearWorkspaceRoutes(),
+        onDeactivate: () => {
+            clearWorkspaceRoutes();
+            if (!$("comparison-results-section").hidden && $("compare-start").value && $("compare-end").value) {
+                void showWorkspaceRoutes($("compare-start").value, $("compare-end").value, state.stations)
+                    .catch(error => console.warn("Could not restore stored-route previews:", error));
+            }
+        }
+    });
+}
+
 initializeMap();
 await refreshData();
 await checkAdminAccess();
