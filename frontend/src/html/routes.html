@@ -1,106 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare faster and cleaner journeys in DemAI.">
-    <title>DemAI | Route Intelligence</title>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
-    <link href="/css/style.css" rel="stylesheet">
-    <link href="/css/routes.css" rel="stylesheet">
-    <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js" defer></script>
-    <script type="module" src="/js/routes.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071618">
+  <meta name="description" content="Compare available DemAI routes by time and PM2.5 exposure, then explore air-quality stations on a 3D map of Almaty.">
+  <title>Routes · DemAI</title>
+  <link rel="icon" href="/css/demai-favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
+  <link href="/css/routes-workspace.css?v=3" rel="stylesheet">
+  <script defer src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js"></script>
+  <script type="module" src="/js/routes.js?v=workspace3"></script>
+  <link href="/css/map-point-picker.css?v=5" rel="stylesheet">
 </head>
-<body class="routes-app">
-    <header class="routes-topbar">
-        <a href="index.html" class="routes-brand"><span class="routes-brand-mark">✳</span><span>DEM<em>AI</em><small>ROUTE INTELLIGENCE</small></span></a>
-        <nav class="routes-nav" aria-label="Main navigation">
-            <a href="index.html">OVERVIEW</a>
-            <a class="is-active" href="routes.html" aria-current="page">ROUTES</a>
-            <a href="stations.html">STATIONS</a>
-            <a href="saved_routes.html">SAVED</a>
-            <a href="admin.html">ADMIN</a>
-        </nav>
-        <div class="routes-top-actions"><span class="routes-system-indicator"><span></span> ALMATY / ONLINE MAP</span><a class="routes-login-link" href="login.html">ACCOUNT ↗</a></div>
-    </header>
-    <main>
-        <section class="routes-hero">
-            <div>
-                <p class="routes-overline">01 / CITY MOBILITY / ALMATY, KAZAKHSTAN</p>
-                <h1>YOUR CITY.<br><span>YOUR ROUTE.</span></h1>
-                <p class="routes-lead">Compare travel times and estimated pollution exposure. Choose the journey that fits your priorities.</p>
+<body class="routes-app workspace-v2">
+  <svg class="sprite-icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ico-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="ico-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><path d="M8 19h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h7"/><path d="m13 1 3 2-3 2"/></symbol>
+    <symbol id="ico-wind" viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h18a3 3 0 1 1-3 3M4 16h8a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="ico-bookmark" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+  <div class="app-frame">
+    <aside class="side-nav" aria-label="Application navigation">
+      <a class="identity" href="index.html" aria-label="DemAI home"><span class="identity-icon"><svg class="brand-svg"><use href="#ico-route"/></svg></span><span class="identity-text"><strong>DEM<span>AI</span></strong><small>CITY INTELLIGENCE</small></span></a>
+      <div class="nav-kicker">WORKSPACE</div>
+      <nav class="side-links">
+        <a href="index.html"><svg class="nav-svg"><use href="#ico-home"/></svg> Overview</a>
+        <a href="routes.html" class="active" aria-current="page"><svg class="nav-svg"><use href="#ico-route"/></svg> Routes</a>
+        <a href="stations.html"><svg class="nav-svg"><use href="#ico-wind"/></svg> Air quality</a>
+        <a href="saved-routes.html"><svg class="nav-svg"><use href="#ico-bookmark"/></svg> Saved routes</a>
+        <a href="admin.html"><svg class="nav-svg"><use href="#ico-shield"/></svg> Admin</a>
+      </nav>
+      <div class="side-bottom"><span class="side-dot"></span> ALMATY, KAZAKHSTAN</div>
+    </aside>
+
+    <div class="main-pane">
+      <header class="topline"><span class="crumb">DEM<span>AI</span> <span class="slash">/</span> ROUTES</span><div class="top-actions"><span class="top-chip">CITY MAP</span><a href="login.html" class="account-btn">Account <span>↗</span></a></div></header>
+      <main class="main-content">
+        <section class="page-heading" aria-label="Page introduction"><div><p class="section-eyebrow">ROUTE INTELLIGENCE</p><h1>Choose your <span>route.</span></h1><p class="intro-line">Compare travel time and estimated PM2.5 exposure.</p></div><a class="small-text-link" href="#route-directory">All available routes <span>↓</span></a></section>
+
+        <section class="routes-summary stats-strip" aria-label="Route overview">
+          <div class="stat"><span>Routes available</span><strong id="summary-route-count">—</strong></div>
+          <div class="stat"><span>Air stations</span><strong id="summary-station-count">—</strong></div>
+          <div class="stat"><span>Fastest journey</span><strong id="summary-fastest">—</strong></div>
+          <div class="stat"><span>Database</span><strong id="summary-status" class="online-state">LOADING</strong></div>
+        </section>
+
+        <section class="planner-layout" aria-label="Route comparison and map">
+          <div class="planner-column">
+            <div class="panel journey-panel">
+              <div class="panel-title-row"><div><p class="section-eyebrow">PLAN A JOURNEY</p><h2>Compare routes</h2></div><span class="tiny-step">01</span></div>
+              <!-- DemAI map-click point picker v5 -->
+              <div class="plan-mode-tabs" aria-label="Journey mode">
+                <button type="button" id="planner-db-mode" aria-pressed="true">Saved route comparison</button>
+                <button type="button" id="planner-point-mode" aria-pressed="false">Pick 2 points on map</button>
+              </div>
+              <form id="comparison-form" class="routes-form">
+                <label for="compare-start"><svg class="form-pin-svg"><use href="#ico-pin"/></svg> From</label>
+                <select id="compare-start" required><option value="">Loading locations...</option></select>
+                <label for="compare-end"><svg class="form-pin-svg"><use href="#ico-pin"/></svg> To</label>
+                <select id="compare-end" required><option value="">Choose a start first</option></select>
+                <button id="compare-submit" class="primary-button" type="submit">Compare routes <span>↗</span></button>
+              </form>
+              <p id="comparison-feedback" class="routes-feedback" aria-live="polite" role="status"></p>
+              <section id="point-picker-panel" class="point-picker-panel" hidden aria-label="Plan a route using two map clicks">
+                <p class="point-picker-intro">Click anywhere on the map to select your starting point and destination.</p>
+                <div class="picked-coordinate"><span class="picked-badge">A</span><div><small>START</small><strong id="picked-start">Not selected</strong></div></div>
+                <div class="picked-coordinate"><span class="picked-badge end">B</span><div><small>DESTINATION</small><strong id="picked-end">Not selected</strong></div></div>
+                <div class="point-picker-actions"><button type="button" id="picked-swap" disabled>⇄ Swap</button><button type="button" id="picked-reset" disabled>Reset</button></div>
+                <p id="picked-metrics" aria-live="polite">Click two points anywhere on the map</p>
+                <p id="picked-route-status" role="status" aria-live="polite">Click your starting point on the map.</p>
+                <p class="point-picker-disclaimer">Road route: driving estimate, without traffic. No PM2.5 score or database saving for freely chosen points. Public demo routing service may be unavailable.</p>
+              </section>
             </div>
-            <div class="routes-hero-meta"><strong>43.2389° N</strong><strong>76.8897° E</strong><span>SMARTER WAYS FORWARD ↓</span></div>
-        </section>
-        <section class="routes-summary" aria-label="Route overview">
-            <div><span>AVAILABLE ROUTES</span><strong id="summary-route-count">—</strong></div>
-            <div><span>AIR STATIONS</span><strong id="summary-station-count">—</strong></div>
-            <div><span>FASTEST JOURNEY</span><strong id="summary-fastest">—</strong></div>
-            <div><span>SYSTEM</span><strong id="summary-status" class="routes-status-value">LOADING</strong></div>
-        </section>
-        <section class="routes-workspace">
-            <div class="routes-control-panel">
-                <div class="routes-panel-heading"><span>02 / ROUTE COMPARISON</span><span class="routes-spark">✳</span></div>
-                <div class="routes-panel-body">
-                    <p class="routes-overline">CHOOSE YOUR DIRECTION</p>
-                    <h2>FIND A<br>BETTER<br><span>WAY.</span></h2>
-                    <p class="routes-subtle">Select an available start and destination from the database to compare real route records.</p>
-                    <form id="comparison-form" class="routes-form">
-                        <label for="compare-start">START LOCATION</label>
-                        <select id="compare-start" required><option value="">Loading locations...</option></select>
-                        <label for="compare-end">DESTINATION</label>
-                        <select id="compare-end" required><option value="">Choose a start first</option></select>
-                        <button type="submit" class="routes-primary-action" id="compare-submit">COMPARE ROUTES <span>↗</span></button>
-                    </form>
-                    <p class="routes-feedback" id="comparison-feedback" role="status" aria-live="polite"></p>
-                    <div class="routes-note"><span>◉</span> Cleanest means lowest <strong>estimated exposure score</strong>, calculated from station PM2.5 × duration; it is not a medical air-quality assessment.</div>
-                </div>
+            <section class="panel results-panel" id="comparison-results-section" hidden aria-label="Comparison results">
+              <div class="panel-title-row results-heading"><div><p class="section-eyebrow">YOUR OPTIONS</p><h2>Two ways to travel</h2></div><span class="tiny-step">02</span></div>
+              <p id="comparison-subtitle" class="results-subtitle">Fastest versus cleanest.</p>
+              <div id="comparison-results" class="routes-comparison-grid"></div>
+              <p class="integrity-note"><span>ⓘ</span> Exposure = station PM2.5 × minutes (comparison proxy, not a personal dose). The colored map previews are not the stored routes.</p>
+            </section>
+            <div class="panel empty-prompt" id="precompare-tip"><div class="prompt-icon">↗</div><div><strong>Ready when you are</strong><p>Select two locations to see real results from PostgreSQL.</p></div></div>
+          </div>
+
+          <div class="map-column"><div class="map-shell">
+            <div id="routes-map" role="img" aria-label="Interactive map of Almaty showing monitoring stations and illustrative road preview"></div>
+            <div class="map-top"><div><span class="map-light"></span><span>ALMATY <span class="map-muted">/ 3D MAP</span></span></div><span id="routes-map-status" class="map-live-status">LOADING MAP</span></div>
+            <div class="routes-map-tools"><button type="button" id="routes-zoom-in" aria-label="Zoom in">+</button><button type="button" id="routes-zoom-out" aria-label="Zoom out">−</button><button type="button" id="routes-camera-reset" aria-label="Reset view">⌖</button></div>
+            <div class="map-bottom"><span class="map-pill"><svg class="map-mini-svg"><use href="#ico-pin"/></svg> Start / Destination</span><span class="map-pill"><span class="legend-station">●</span> Monitoring stations</span></div>
+            <div class="workspace-map-legend" id="workspace-map-legend" aria-label="Illustrative map paths">
+              <span class="map-legend-head">MAP PREVIEWS <span class="legend-dim">(not DB routes)</span></span>
+              <span class="map-legend-option"><i class="line-a"></i> Option A</span>
+              <span class="map-legend-option"><i class="line-b"></i> Option B</span>
+              <span class="map-legend-message" id="workspace-preview-detail">Select a journey to show previews</span>
             </div>
-            <div class="routes-city-panel">
-                <div id="routes-map" aria-label="Interactive 3D map of Almaty showing monitoring stations"></div>
-                <div class="routes-map-top"><span><i></i> ALMATY / 3D CITY CONTEXT</span><span id="routes-map-status">LOADING MAP</span></div>
-                <div class="routes-map-tools"><button id="routes-zoom-in" type="button" aria-label="Zoom in">+</button><button id="routes-zoom-out" type="button" aria-label="Zoom out">−</button><button id="routes-camera-reset" type="button" aria-label="Reset map view">⌖</button></div>
-                <div class="routes-map-bottom"><span>● ACTUAL STATION LOCATIONS WHEN COORDINATES EXIST</span><span>ROUTE GEOMETRY NOT AVAILABLE</span></div>
-                <div id="routes-map-message" class="routes-map-message">CONNECTING TO CITY MAP...</div>
-            </div>
+            <div class="preview-pill" id="route-preview-status">Choose two locations to preview</div>
+            <div class="routes-map-message" id="routes-map-message">Loading city map...</div>
+          </div><p class="map-caption"><span class="caption-dot">i</span> Map options A/B are illustrative and do not correspond to database Route #1/#2. The cards show verified backend comparison scores.</p></div>
         </section>
-        <section id="comparison-results-section" class="routes-section" hidden>
-            <div class="routes-section-heading"><div><p class="routes-overline">03 / COMPARISON RESULTS</p><h2>THE RIGHT ROUTE <span>FOR YOU.</span></h2></div><p id="comparison-subtitle">Fastest versus cleanest.</p></div>
-            <div id="comparison-results" class="routes-comparison-grid"></div>
+
+        <section class="directory-block" id="route-directory" aria-label="Available routes">
+          <div class="directory-heading"><div><p class="section-eyebrow">DATABASE</p><h2>Available routes</h2></div><button type="button" class="quiet-button" id="refresh-routes">↻ Refresh</button></div>
+          <div class="directory-tools routes-directory-filters"><label for="route-search">Search <input type="search" id="route-search" placeholder="Start, destination, station..." autocomplete="off"></label><label for="route-sort">Sort <select id="route-sort"><option value="id">Route ID</option><option value="duration">Fastest first</option><option value="distance">Shortest distance</option><option value="exposure">Lowest exposure</option></select></label></div>
+          <p class="routes-feedback" id="directory-feedback" role="status" aria-live="polite">Loading routes...</p>
+          <div class="routes-directory" id="route-cards"></div>
+          <div id="no-routes" class="empty-row" hidden>No matching routes.</div>
         </section>
-        <section class="routes-section" id="route-directory">
-            <div class="routes-section-heading"><div><p class="routes-overline">04 / EXPLORE THE DATABASE</p><h2>ALL AVAILABLE <span>ROUTES.</span></h2></div><button type="button" class="routes-secondary-action" id="refresh-routes">REFRESH ↻</button></div>
-            <div class="routes-directory-filters"><label for="route-search">SEARCH <input id="route-search" type="search" placeholder="Location or station..."></label><label for="route-sort">SORT <select id="route-sort"><option value="id">ROUTE ID</option><option value="duration">FASTEST FIRST</option><option value="distance">SHORTEST DISTANCE</option><option value="exposure">LOWEST EXPOSURE</option></select></label></div>
-            <p class="routes-feedback" id="directory-feedback" role="status" aria-live="polite">Loading available routes...</p>
-            <div class="routes-directory" id="route-cards"></div>
-            <div id="no-routes" class="routes-empty" hidden>No routes match your search.</div>
+
+        <section class="admin-block" id="route-admin" hidden><div class="directory-heading"><div><p class="section-eyebrow">ADMIN ONLY</p><h2>Manage routes</h2></div><span class="admin-tag">Verified admin</span></div><div class="panel admin-panel">
+          <form id="route-admin-form" class="routes-admin-form"><input type="hidden" id="edit-route-id"><div class="admin-title"><h3 id="admin-form-title">CREATE A ROUTE</h3><button class="quiet-button" type="button" id="cancel-route-edit" hidden>Cancel edit</button></div>
+            <div class="routes-admin-fields"><label>Start <input required maxlength="100" id="admin-start" placeholder="Start"></label><label>Destination <input required maxlength="100" id="admin-end" placeholder="Destination"></label><label>Distance (km) <input required type="number" min="0.01" step="any" id="admin-distance"></label><label>Duration (min) <input required type="number" min="1" step="1" id="admin-duration"></label><label>Monitoring station <select id="admin-station" required><option value="">Select station</option></select></label></div>
+            <button class="primary-button" id="admin-save-button" type="submit">Create route <span>↗</span></button></form><p class="routes-feedback" id="admin-feedback" role="status" aria-live="polite"></p></div>
         </section>
-        <section class="routes-section routes-admin-section" id="route-admin" hidden>
-            <div class="routes-section-heading"><div><p class="routes-overline">05 / RESTRICTED ACCESS</p><h2>ADMIN <span>CONTROL.</span></h2></div><span class="routes-admin-badge">VERIFIED ADMIN</span></div>
-            <form id="route-admin-form" class="routes-admin-form">
-                <input type="hidden" id="edit-route-id">
-                <div class="routes-admin-form-header"><h3 id="admin-form-title">CREATE A ROUTE</h3><button type="button" class="routes-secondary-action" id="cancel-route-edit" hidden>CANCEL EDIT</button></div>
-                <div class="routes-admin-fields"><label>START <input id="admin-start" required maxlength="100" placeholder="Start location"></label><label>END <input id="admin-end" required maxlength="100" placeholder="Destination"></label><label>DISTANCE (KM) <input id="admin-distance" required type="number" min="0.01" step="any" placeholder="5.5"></label><label>DURATION (MIN) <input id="admin-duration" required type="number" min="1" step="1" placeholder="18"></label><label>MONITORING STATION <select id="admin-station" required><option value="">Choose station</option></select></label></div>
-                <button class="routes-primary-action" id="admin-save-button" type="submit">CREATE ROUTE <span>↗</span></button>
-            </form>
-            <p class="routes-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
-        </section>
-        <section class="routes-ending"><p class="routes-overline">DEMAI / FUTURE OF URBAN MOBILITY</p><h2>MOVE SMARTER.<br><span>BREATHE BETTER.</span></h2><a href="stations.html">EXPLORE AIR QUALITY ↗</a></section>
-    </main>
-    <footer class="routes-footer"><span>© 2026 DEMAI / UNIVERSITY PROJECT</span><span>ALMATY / KAZAKHSTAN</span><a href="index.html">BACK TO OVERVIEW ↑</a></footer>
-    <dialog id="save-dialog" class="routes-save-dialog" aria-labelledby="save-dialog-title">
-        <form id="save-route-form">
-            <p class="routes-overline">SAVE YOUR JOURNEY</p>
-            <h2 id="save-dialog-title">KEEP THIS ROUTE.</h2>
-            <p id="save-dialog-description" class="routes-subtle"></p>
-            <label for="save-label">LABEL</label>
-            <input id="save-label" name="label" maxlength="100" required placeholder="My route to campus">
-            <label for="save-preference">PREFERENCE</label>
-            <select id="save-preference"><option value="fastest">FASTEST</option><option value="cleanest">CLEANEST</option></select>
-            <p id="save-feedback" class="routes-feedback" role="status" aria-live="polite"></p>
-            <div class="routes-dialog-actions"><button type="button" class="routes-secondary-action" id="close-save-dialog">CANCEL</button><button type="submit" class="routes-primary-action">SAVE ROUTE ↗</button></div>
-        </form>
-    </dialog>
+      </main>
+      <footer class="page-footer"><span>DemAI · Almaty</span><span>Estimated air quality · Not turn-by-turn navigation</span></footer>
+    </div>
+  </div>
+
+  <dialog id="save-dialog" class="routes-save-dialog" aria-labelledby="save-dialog-title"><form id="save-route-form"><p class="section-eyebrow">YOUR COLLECTION</p><h2 id="save-dialog-title">Save this route</h2><p class="routes-subtle" id="save-dialog-description"></p><label for="save-label">Label</label><input id="save-label" name="label" maxlength="100" required placeholder="My commute"><label for="save-preference">Preference</label><select id="save-preference"><option value="fastest">Fastest</option><option value="cleanest">Cleanest</option></select><p class="routes-feedback" id="save-feedback" role="status" aria-live="polite"></p><div class="dialog-buttons"><button type="button" class="quiet-button" id="close-save-dialog">Cancel</button><button type="submit" class="primary-button">Save route ↗</button></div></form></dialog>
+  <script>
+    // Presentation-only enhancement: reveal a compact instruction until the first comparison.
+    (function(){const results=document.getElementById('comparison-results-section');const tip=document.getElementById('precompare-tip');const observer=new MutationObserver(()=>{tip.hidden=!results.hidden});observer.observe(results,{attributes:true,attributeFilter:['hidden']});})();
+  </script>
 </body>
 </html>
